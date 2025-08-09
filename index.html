@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Love Page with Panda & Romantic Music</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      height: 100vh;
+      background: radial-gradient(circle, #ffe6f0, #ffb6c1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      position: relative;
+    }
+
+    /* Heart container with image and text - diperbesar 2x lipat */
+    .heart-container {
+      position: relative;
+      width: 300px;  /* 2x dari 150px */
+      height: 300px; /* 2x dari 150px */
+      cursor: pointer;
+      animation: beat 1s infinite;
+      z-index: 2;
+      display: inline-block;
+    }
+
+    .heart-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 0 10px red);
+      border-radius: 12px;
+    }
+
+    /* Text inside heart */
+    .heart-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-weight: bold;
+      font-size: 36px;  /* diperbesar */
+      text-shadow: 0 0 8px #ff6b81, 0 0 14px #ff4757;
+      pointer-events: none;
+      user-select: none;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      white-space: nowrap;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    @keyframes beat {
+      0%,100% { transform: scale(1); }
+      25% { transform: scale(1.1); }
+      50% { transform: scale(0.95); }
+      75% { transform: scale(1.05); }
+    }
+
+    /* Falling hearts */
+    .love {
+      position: fixed;
+      top: -50px;
+      color: red;
+      font-size: 20px;
+      animation: fall linear infinite;
+      z-index: 1;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 100vw;
+      background-color: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      flex-direction: column;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255,0,0,0.6);
+      text-align: center;
+      font-size: 24px;
+      color: red;
+      font-weight: bold;
+      position: relative;
+    }
+
+    .modal-content::after {
+      content: "💖";
+      font-size: 48px;
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.2); }
+    }
+
+    .love-button {
+      background: #ff4d6d;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 30px;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 15px #ff4d6d;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+      margin-top: 20px;
+    }
+
+    .love-button:hover {
+      background: #ff1c3d;
+      box-shadow: 0 0 25px #ff1c3d;
+    }
+
+    .love-button::before {
+      content: "❤️";
+      font-size: 24px;
+    }
+
+    /* Tabel romantis */
+    .table-container {
+      background: #fff0f6;
+      padding: 20px 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px #ff6b81;
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      max-width: 700px;
+      display: none; /* Disembunyikan pada awalnya */
+      flex-direction: column;
+      align-items: flex-start;
+      z-index: 999;
+      overflow: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 18px;
+      color: #b3003b;
+      box-shadow: 0 0 8px #ff80a6;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid #ffccd9;
+      padding: 12px 18px;
+      text-align: center;
+    }
+
+    th {
+      background: #ff6699;
+      color: white;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) {
+      background: #ffe6f0;
+    }
+
+    .table-love {
+      font-size: 48px;
+      color: #ff375a;
+      user-select: none;
+      animation: pulse 1.5s infinite;
+    }
+
+    /* Gambar panda hanya muncul di tabel bagian kanan atas */
+    .panda-img {
+      width: 180px; /* Ukuran lebih besar */
+      user-select: none;
+      filter: drop-shadow(0 0 10px #b3003b);
+      border-radius: 15px;
+      position: absolute;
+      right: 100px; /* Posisikan lebih ke kanan */
+      top: 30px; /* Posisikan di atas */
+      z-index: 1000;
+      display: none; /* Disembunyikan pada awalnya */
+    }
+
+    /* Hujan Love - Background */
+    .rain-love {
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      font-size: 25px;
+      color: #ff375a;
+      opacity: 0.6;
+      animation: fall linear infinite;
+      pointer-events: none;
+      animation-duration: 6s;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0);
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(100vh);
+        opacity: 0.2;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- LOVE HEART -->
+  <div class="heart-container" id="heartBtn" aria-label="Tombol cinta, pencet ini">
+    <img src="https://i.ibb.co/rKmfsTwB/Untitled-1.png" alt="Love Image" />
+    <div class="heart-text">Pencet Ini</div>
+  </div>
+
+  <!-- MODAL "I LOVE YOU" -->
+  <div class="modal" id="loveModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">I LOVE YOU 💖</div>
+    <button class="love-button" id="loveBtnPopup" aria-label="Tombol love pencet sini">Pencet Sini</button>
+  </div>
+
+  <!-- Gambar Panda di kanan atas (disembunyikan pada awalnya) -->
+  <a href="https://imgbb.com/">
+    <img class="panda-img" src="https://i.ibb.co/gMkF3gwP/pngtree-adorable-cartoon-panda-holding-red-rose-isolated-on-a-transparent-background-png-image-16631.webp" alt="Panda with Red Rose" />
+  </a>
+
+  <!-- MODAL TABEL PESAN - Disembunyikan pada awalnya -->
+  <div class="table-container" id="tableModal" role="document">
+    <table aria-label="Tabel pesan romantis">
+      <thead>
+        <tr>
+          <th>Hari</th>
+          <th>Pesan Romantis</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Senin</td><td>Senyum manismu adalah awal hariku yang cerah</td></tr>
+        <tr><td>Selasa</td><td>Pelukanmu membuatku merasa di rumah</td></tr>
+        <tr><td>Rabu</td><td>Cintaku padamu tak pernah pudar</td></tr>
+        <tr><td>Kamis</td><td>Setiap detik bersamamu adalah berkah</td></tr>
+        <tr><td>Jumat</td><td>Hatiku berdetak hanya untukmu</td></tr>
+        <tr><td>Sabtu</td><td>Kasih sayangmu hangatkan jiwaku</td></tr>
+        <tr><td>Minggu</td><td>Bersamamu, dunia terasa sempurna</td></tr>
+      </tbody>
+    </table>
+    <div>
+      <div class="table-love">❤️</div>
+    </div>
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="loveAudio" preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/14/audio_1d9e12b2c1.mp3?filename=love-message-6285.mp3" type="audio/mpeg" />
+  </audio>
+
+  <audio id="clickAudio" preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2021/09/04/audio_27ae763746.mp3?filename=soft-chime-6166.mp3" type="audio/mpeg" />
+  </audio>
+
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/05/audio_32cb9a84b7.mp3?filename=romantic-piano-ambient-121100.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const heartBtn = document.getElementById("heartBtn");
+    const modal = document.getElementById("loveModal");
+    const tableModal = document.getElementById("tableModal");
+    const loveAudio = document.getElementById("loveAudio");
+    const clickAudio = document.getElementById("clickAudio");
+    const bgMusic = document.getElementById("bgMusic");
+    const loveBtnPopup = document.getElementById("loveBtnPopup");
+    const pandaImg = document.querySelector(".panda-img");
+
+    function playSounds() {
+      clickAudio.currentTime = 0;
+      clickAudio.play().catch(() => {});
+      setTimeout(() => {
+        loveAudio.currentTime = 0;
+        loveAudio.play().catch(() => {});
+      }, 300);
+      bgMusic.play().catch(() => {});
+    }
+
+    heartBtn.addEventListener("click", () => {
+      modal.style.display = "flex";
+      modal.setAttribute("aria-hidden", "false");
+      playSounds();
+    });
+
+    loveBtnPopup.addEventListener("click", () => {
+      playSounds();
+      modal.style.display = "none";
+      modal.setAttribute("aria-hidden", "true");
+      tableModal.style.display = "flex";
+      tableModal.setAttribute("aria-hidden", "false");
+      heartBtn.style.display = "none"; // Menghilangkan panda kiri
+      pandaImg.style.display = "block"; // Menampilkan gambar panda setelah tabel muncul
+    });
+
+    // tutup modal kalau klik di luar konten
+    [modal, tableModal].forEach(modalEl => {
+      modalEl.addEventListener("click", e => {
+        if(e.target === modalEl) {
+          modalEl.style.display = "none";
+          modalEl.setAttribute("aria-hidden", "true");
+          loveAudio.pause();
+          clickAudio.pause();
+          bgMusic.pause();
+        }
+      });
+    });
+
+    // Animasi jatuh hati
+    function createLove() {
+      const love = document.createElement("div");
+      love.classList.add("rain-love");
+      love.innerText = "💖";
+      love.style.left = Math.random() * 100 + "vw";
+      love.style.animationDuration = 2 + Math.random() * 2 + "s";
+      love.style.fontSize = 12 + Math.random() * 24 + "px";
+      document.body.appendChild(love);
+      setTimeout(() => love.remove(), 4000);
+    }
+
+    setInterval(createLove, 200);
+  </script>
+
+</body>
+</html>
